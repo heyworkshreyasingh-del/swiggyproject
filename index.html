@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#fc5b23" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="MESSGAP" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./app-icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./app-icon.svg" />
 <title>MESSGAP | BHU Rescue Meals — Clickable Prototype</title>
 <style>
 :root{--orange:#fc5b23;--orange2:#ff7a21;--ink:#241915;--muted:#766a63;--cream:#fff8f1;--cream2:#fff0e3;--line:#f0dfd2;--white:#fff;--green:#16784f;--greenBg:#e8f6ee;--red:#b44535;--shadow:0 18px 48px rgba(80,44,20,.10);--radius:20px}
@@ -17,19 +23,158 @@
 @media(max-width:620px){.pulse-strip{gap:9px;padding:10px}.pulse-strip div{display:block}.pulse-strip strong{display:block;font-size:16px}.pulse-strip span{font-size:8px}.pulse-strip i{height:27px}.menu-tools{align-items:stretch;flex-direction:column}.menu-tools .search{width:100%}.sort-control{justify-content:flex-end}.partner-tools{align-items:stretch;flex-direction:column}.partner-tools select{width:100%}.result-line{font-size:8px}.filter-pills{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:3px}.filter{flex:0 0 auto}}
 @media(max-width:920px){.app-shell{padding:13px 14px 35px}.hero{grid-template-columns:1fr}.hero-copy{background:linear-gradient(110deg,rgba(36,25,21,.98),rgba(36,25,21,.85))}.hero-photo{position:absolute;inset:0 0 0 42%;opacity:.48}.hero-badge{display:none}.main-grid{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr}.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cart-layout{grid-template-columns:1fr}}
 @media(max-width:620px){.app-shell{padding:10px 10px 30px}.topbar{padding:8px 0 14px}.brand{font-size:20px}.brand-mark{height:34px;width:34px}.location-button{font-size:0;padding:9px}.location-button .location-text{display:none}.cart-button{font-size:10px;padding:9px}.hero{min-height:245px;border-radius:20px}.hero-copy{padding:25px 20px}.hero h1{font-size:36px}.hero p{font-size:11px;max-width:290px}.hero-photo{left:25%;opacity:.34}.section-head h2{font-size:20px}.meal-toggle{display:grid;grid-template-columns:1fr 1fr}.meal-choice{justify-content:center}.filters{align-items:stretch}.search{width:100%}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.meal-img{height:105px}.meal-body{padding:9px}.meal-title{font-size:11px}.meal-desc{font-size:9px}.restaurant-mini{font-size:8px}.add-btn{padding:7px 9px}.sidebar{display:flex}.outlet-grid{grid-template-columns:1fr}.details-grid{grid-template-columns:1fr}.screen-title h2{font-size:20px}.panel{padding:13px}.tracking-hero{align-items:flex-start;flex-direction:column}.footer{font-size:8px}}
+
+/* MESSGAP app UI refresh */
+:root{--app-bg:#f6f6f5;--surface:#fff;--line:#ece9e6;--ink:#241915;--muted:#82766f;--app-shadow:0 4px 18px rgba(34,24,19,.055)}
+html{background:var(--app-bg)}
+body{background:var(--app-bg);padding-bottom:0}
+.app-shell{max-width:1180px;min-height:100vh;margin:0 auto;padding:0 24px 30px}
+.topbar{position:sticky;top:0;z-index:35;margin:0 -24px;padding:13px 24px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid #eee9e4;box-shadow:0 3px 12px rgba(34,24,19,.035)}
+.brand{font-size:21px;letter-spacing:-.8px;color:var(--ink)}
+.brand-mark{width:40px;height:40px;border-radius:14px;font-size:20px;background:var(--orange);box-shadow:0 5px 14px rgba(252,91,35,.20)}
+.brand small{font-size:8px;letter-spacing:.11em;color:#9a887d;margin-top:0}
+.location-button{gap:9px;border:0;background:#f7f5f3;box-shadow:none;padding:8px 11px;border-radius:12px;text-align:left}
+.location-button .pin{font-size:19px}
+.location-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.location-copy small{font-size:8px;letter-spacing:.09em;color:#9a8d84;font-weight:850}
+.location-copy strong{font-size:10px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3d302a}
+.location-chevron{font-size:12px;color:#8f7a6e}
+.cart-button{border-radius:12px;padding:9px 12px;gap:7px;background:#241915;box-shadow:none}
+.bag-symbol{font-size:17px;line-height:1}
+.cart-count{min-width:20px;height:20px}
+.pulse-strip{display:none}
+.hero{border-radius:23px;min-height:224px;margin:22px 0 23px;box-shadow:0 9px 30px rgba(53,32,20,.09)}
+.hero-copy{padding:28px 32px}
+.hero h1{font-size:clamp(31px,4vw,44px)}
+.hero p{max-width:430px}
+.hero-badge{border-radius:11px}
+.tabs.app-nav{display:flex;align-items:center;justify-content:flex-start;gap:6px;overflow:visible;border:0;margin:0 0 22px;padding:5px;background:#ebe7e3;border-radius:15px;width:max-content}
+.app-nav .tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:112px;padding:10px 15px;color:#786b63;border-radius:11px;font-size:11px;background:transparent}
+.app-nav .tab.active{background:#fff;color:#b74720;box-shadow:0 2px 8px rgba(40,26,17,.07)}
+.tab-symbol{font-size:17px;line-height:1}
+.tab-label{font-size:10px;font-weight:900}
+main{min-height:50vh}
+.view.active{animation:appFade .18s ease-out}
+@keyframes appFade{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.section-head h2{font-size:25px}
+.meal-trigger{background:#fff;border:1px solid var(--line);box-shadow:var(--app-shadow);padding:16px;border-radius:17px}
+.meal-choice{border-radius:11px}
+.search,.sort-control select,.partner-tools select{border-color:#e9e4df;border-radius:12px;padding:11px 13px}
+.filter{background:#fff;border-color:#e9e4df;padding:8px 13px}
+.filter.active{background:#2d211c;border-color:#2d211c}
+.menu-grid{gap:14px}
+.meal-card{border:1px solid #eeebe8;border-radius:17px;box-shadow:0 3px 14px rgba(44,30,21,.045)}
+.meal-card:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(44,30,21,.085)}
+.meal-img{height:145px}
+.meal-body{padding:13px}
+.meal-title{font-size:13px}
+.meal-desc{font-size:10px;line-height:1.5}
+.add-btn{border-radius:10px;padding:9px 13px}
+.side-card,.panel{border-color:#eeebe8;border-radius:17px;box-shadow:var(--app-shadow)}
+.outlet{border-color:#eeebe8;border-radius:14px}
+.outlet-actions button,.outlet-actions a{font-size:10px}
+.outlet-type-tag{border-radius:99px}
+.screen-title{margin-top:6px}
+.footer{padding-bottom:20px}
+@media(max-width:920px){
+ .app-shell{padding:0 16px 25px}
+ .topbar{margin:0 -16px;padding:12px 16px}
+ .hero{margin-top:17px}
+ .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ html,body{background:#f7f6f4}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .app-shell{padding:0 12px calc(88px + env(safe-area-inset-bottom))}
+ .topbar{margin:0 -12px;padding:10px 12px;gap:8px}
+ .brand{font-size:17px;gap:8px}
+ .brand-mark{width:35px;height:35px;border-radius:12px;font-size:18px}
+ .brand small{font-size:7px;letter-spacing:.08em}
+ .top-actions{gap:6px}
+ .location-button{padding:7px 8px;gap:5px;max-width:160px}
+ .location-button .pin{font-size:16px}
+ .location-copy small{font-size:7px}
+ .location-copy strong{max-width:112px;font-size:9px}
+ .location-chevron{font-size:10px}
+ .cart-button{padding:8px 9px;gap:5px}
+ .bag-label{display:none}
+ .bag-symbol{font-size:16px}
+ .cart-count{min-width:18px;height:18px;font-size:9px}
+ .hero{min-height:224px;margin:14px 0 18px;border-radius:19px}
+ .hero-copy{padding:22px 18px}
+ .hero h1{font-size:33px;letter-spacing:-1.3px}
+ .hero p{font-size:10px;line-height:1.55;max-width:275px}
+ .hero-cta-row{gap:7px}
+ .hero-cta-row .primary,.hero-cta-row .outline-button{padding:10px 12px;font-size:10px}
+ .hero-note{font-size:8px}
+ .tabs.app-nav{position:fixed;z-index:70;left:0;right:0;bottom:0;width:100%;margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-top:1px solid #e9e5e1;box-shadow:0 -7px 24px rgba(36,25,21,.10);justify-content:space-around;gap:0}
+ .app-nav .tab{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:4px 2px;border-radius:10px;color:#91857d}
+ .app-nav .tab.active{background:transparent;color:var(--orange);box-shadow:none}
+ .tab-symbol{font-size:20px;height:22px}
+ .tab-label{font-size:9px;letter-spacing:.01em}
+ main{padding-bottom:16px}
+ .section-head{align-items:flex-start}
+ .section-head h2{font-size:20px}
+ .section-head p{font-size:10px;line-height:1.45}
+ .section-head>.chip{display:none}
+ .meal-trigger{padding:13px;border-radius:15px;margin-bottom:14px}
+ .trigger-top{display:block}
+ .trigger-top strong{display:block;font-size:12px}
+ .trigger-top span{display:block;font-size:9px;margin-top:4px}
+ .meal-choice{font-size:10px;padding:10px 8px}
+ .filters{margin:14px 0 10px}
+ .filter-pills{gap:6px}
+ .filter{font-size:9px;padding:7px 10px}
+ .menu-tools{gap:8px}
+ .search{font-size:11px;padding:11px 12px}
+ .sort-control{font-size:9px}
+ .sort-control select{padding:9px 10px;font-size:9px}
+ .result-line{font-size:8px}
+ .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .meal-img{height:116px}
+ .meal-body{padding:9px}
+ .meal-title{font-size:11px;line-height:1.3}
+ .meal-desc{font-size:9px;min-height:38px}
+ .meal-meta{gap:4px;margin:7px 0}
+ .chip{font-size:7px;padding:4px 6px}
+ .meal-footer{align-items:flex-end}
+ .restaurant-mini{font-size:8px;max-width:58%}
+ .add-btn{font-size:9px;padding:7px 8px}
+ .sidebar{display:flex}
+ .side-card{padding:14px}
+ .outlet-grid{grid-template-columns:1fr}
+ .partner-tools{gap:7px}
+ .partner-tools .search,.partner-tools select{width:100%;min-width:0}
+ .partner-row{padding:11px 0}
+ .partner-info strong{font-size:11px}
+ .partner-info small{font-size:9px;line-height:1.4}
+ .partner-row .outline-button{font-size:8px;padding:7px}
+ .screen-title h2{font-size:19px}
+ .screen-title p{font-size:9px;line-height:1.4}
+ .panel{padding:12px}
+ .cart-item{gap:8px}
+ .cart-thumb{width:54px;height:52px}
+ .cart-item-info strong{font-size:10px}
+ .qty{gap:6px}
+ .tracking-hero{padding:16px}
+ .tracking-hero h3{font-size:19px}
+ .footer{font-size:8px;margin-top:18px}
+}
+@media(min-width:621px) and (max-width:920px){.tabs.app-nav{width:100%;justify-content:space-around}.app-nav .tab{flex:1}}
+@media(hover:none){.meal-card:hover{transform:none;box-shadow:0 3px 14px rgba(44,30,21,.045)}.primary:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
 <div class="app-shell">
   <header class="topbar">
-    <div class="brand"><div class="brand-mark">S</div><div>swiggy<small>MESSGAP · BHU CAMPUS CONCEPT</small></div></div>
+    <div class="brand"><div class="brand-mark">M</div><div>MESSGAP<small>YOUR CAMPUS MEAL BACKUP</small></div></div>
     <div class="top-actions">
-      <button class="location-button" id="openLocation"><span class="pin">⌖</span><span class="location-text" id="locationLabel">Limbdi Hostel · BHU, Varanasi</span><span>⌄</span></button>
-      <button class="cart-button" id="openCart">Bag <span class="cart-count" id="cartCount">0</span></button>
+      <button class="location-button" id="openLocation"><span class="pin">⌖</span><span class="location-copy"><small>DELIVERING TO</small><strong class="location-text" id="locationLabel">Limbdi Hostel · BHU, Varanasi</strong></span><span class="location-chevron">⌄</span></button>
+      <button class="cart-button" id="openCart"><span class="bag-symbol">▢</span><span class="bag-label">Bag</span><span class="cart-count" id="cartCount">0</span></button>
     </div>
   </header>
-  <div class="pulse-strip" aria-label="Prototype overview"><div><strong>20+</strong><span>local outlet candidates</span></div><i></i><div><strong>25+</strong><span>Rescue Plate ideas</span></div><i></i><div><strong>₹49</strong><span>demo snack starting point</span></div></div>
-
   <section class="hero">
     <div class="hero-copy">
       <div class="eyebrow">BHU · Varanasi · Hostel meal backup</div>
@@ -41,11 +186,11 @@
     <div class="hero-badge"><b>MESSGAP</b> · Backup meals for BHU students</div>
   </section>
 
-  <nav class="tabs">
-    <button class="tab active" data-view="home">For you</button>
-    <button class="tab" data-view="partners">Nearby outlets</button>
-    <button class="tab" data-view="how">How it works</button>
-    <button class="tab" data-view="order">My order</button>
+  <nav class="tabs app-nav" aria-label="Main navigation">
+    <button class="tab active" data-view="home" aria-label="Home"><span class="tab-symbol">⌂</span><span class="tab-label">Home</span></button>
+    <button class="tab" data-view="partners" aria-label="Explore outlets"><span class="tab-symbol">⌖</span><span class="tab-label">Explore</span></button>
+    <button class="tab" data-view="how" aria-label="How MESSGAP works"><span class="tab-symbol">☷</span><span class="tab-label">How it works</span></button>
+    <button class="tab" data-view="order" aria-label="My orders"><span class="tab-symbol">▤</span><span class="tab-label">Orders</span></button>
   </nav>
 
   <main>
@@ -326,4 +471,11 @@ $('clearTrace').onclick=()=>$('traceLog').textContent='[demo] Trace cleared. Int
 $('heroPhoto').style.backgroundImage=`url('${IMG.hero}')`;
 renderMeals();renderOutlets();renderPartnerList();updateLocationLabels();$('cartCount').textContent='0';logTrace('Demo initialized · BHU / Varanasi location set.');logTrace('get_addresses / create_address would resolve the student’s saved BHU hostel address in a connected Food MCP flow; local demo uses Limbdi Hostel.');logTrace('21 nearby outlet candidates loaded from public listings; serviceability and MESSGAP partner status are not verified.');
 </script>
+
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+
 </body></html>
