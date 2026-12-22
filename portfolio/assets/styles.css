@@ -144,3 +144,19 @@
 .deck-slide ul{padding-left:17px;margin:0}
 .deck-slide li{font:11px/1.72 var(--sans);color:#d3d3c9;margin:6px 0}
 .gallery-intro{font-size:10px;color:var(--muted);line-height:1.6;margin:-3px 0 15px}
+
+/* Keep the integrated ten-slide Uber deck readable on narrow screens. */
+@media (max-width:760px){
+  .deck-grid{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+  .deck-slide{padding:15px!important}
+  .deck-slide summary{gap:7px}
+  .deck-number{font-size:8px}
+  .deck-kicker{font-size:7px;overflow-wrap:anywhere}
+  .deck-slide h4{font-size:19px;line-height:1.25}
+  .deck-slide li{font-size:12px;line-height:1.7}
+}
+@media (max-width:390px){
+  .deck-slide{padding:13px!important}
+  .deck-slide summary{flex-wrap:wrap}
+  .deck-kicker{margin-left:0}
+}
