@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" role="img" aria-labelledby="t d">
+<title id="t">Five-year Mobility Assurance roadmap</title><desc id="d">A proposed five-year rollout from tier-one city pilots to national mobility assurance infrastructure.</desc>
+<rect width="1400" height="700" rx="32" fill="#20231f"/><text x="70" y="85" fill="#d9c16e" font-family="Arial" font-size="21" letter-spacing="5">PROPOSED PRODUCT ROADMAP</text><text x="70" y="145" fill="#f4f1e9" font-family="Arial" font-size="48" font-weight="700">From pilot to infrastructure</text>
+<path d="M150 320H1240" stroke="#7b806f" stroke-width="6"/>
+<circle cx="150" cy="320" r="22" fill="#d9c16e"/><text x="150" y="265" text-anchor="middle" fill="#d9c16e" font-family="Arial" font-size="24" font-weight="700">YEAR 1</text><circle cx="420" cy="320" r="22" fill="#d9c16e"/><text x="420" y="265" text-anchor="middle" fill="#d9c16e" font-family="Arial" font-size="24" font-weight="700">YEAR 2</text><circle cx="690" cy="320" r="22" fill="#d9c16e"/><text x="690" y="265" text-anchor="middle" fill="#d9c16e" font-family="Arial" font-size="24" font-weight="700">YEAR 3</text><circle cx="960" cy="320" r="22" fill="#d9c16e"/><text x="960" y="265" text-anchor="middle" fill="#d9c16e" font-family="Arial" font-size="24" font-weight="700">YEAR 4</text><circle cx="1240" cy="320" r="22" fill="#d9c16e"/><text x="1240" y="265" text-anchor="middle" fill="#d9c16e" font-family="Arial" font-size="24" font-weight="700">YEAR 5</text>
+<g fill="#f4f1e9" font-family="Arial" font-size="21" text-anchor="middle">
+<text x="150" y="390"><tspan x="150">Tier-1 city</tspan><tspan x="150" dy="30">pilot</tspan><tspan x="150" dy="30" fill="#b9b9ae" font-size="16">Airport + late-night</tspan></text>
+<text x="420" y="390"><tspan x="420">Guaranteed</tspan><tspan x="420" dy="30">Commute Pass</tspan><tspan x="420" dy="30" fill="#b9b9ae" font-size="16">Rider subscription</tspan></text>
+<text x="690" y="390"><tspan x="690">Metro</tspan><tspan x="690" dy="30">integration</tspan><tspan x="690" dy="30" fill="#b9b9ae" font-size="16">First / last mile</tspan></text>
+<text x="960" y="390"><tspan x="960">Corporate</tspan><tspan x="960" dy="30">contracts</tspan><tspan x="960" dy="30" fill="#b9b9ae" font-size="16">B2B mobility</tspan></text>
+<text x="1240" y="390"><tspan x="1240">National</tspan><tspan x="1240" dy="30">scale</tspan><tspan x="1240" dy="30" fill="#b9b9ae" font-size="16">Assurance layer</tspan></text></g>
+<text x="70" y="630" fill="#aaa99f" font-family="Arial" font-size="18">Illustrative sequencing from the case proposal; timing, dependencies and feasibility require validation.</text></svg>
