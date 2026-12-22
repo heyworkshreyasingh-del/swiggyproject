@@ -70,7 +70,7 @@ const projects = {
     ],
     evidence:'The 10-page proposal includes an executive summary, target-segment and market-gap analysis, qualitative user-voice signals, an evolved value proposition, journey and stakeholder economics, personalisation variables, guarantee economics, a five-year roadmap and B2C / B2B / driver go-to-market routes.',
     images:['images/uber-assurance-system.svg','images/uber-assurance-roadmap.svg'],
-    actions:[],
+    actions:[['Open detailed case study','uber-case-study.html','primary']],
     note:'Independent case-competition concept; not commissioned by, affiliated with, implemented by or endorsed by Uber. The deck proposes +8–12% booking uplift and +10–15% completion uplift as directional estimates, not measured outcomes. No production launch, user validation, experiment results or operating metrics are claimed. Qualitative user signals are shown in the source deck, but their sample size and sourcing are not specified.'
   },
   monitize: {
@@ -106,7 +106,7 @@ function renderProject(id){
 }
 function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('no-scroll');if(location.hash.startsWith('#project/')) history.replaceState(null,'',location.pathname+location.search+'#work');}
 function openHash(){if(location.hash.startsWith('#project/')) renderProject(location.hash.split('/')[1]);}
-document.querySelectorAll('[data-project]').forEach(card=>card.addEventListener('click',e=>{const id=card.dataset.project;if(id==='uber'){return;}e.preventDefault();location.hash=`project/${id}`;}));
+document.querySelectorAll('[data-project]').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();const id=card.dataset.project;location.hash=`project/${id}`;}));
 window.addEventListener('hashchange',openHash);if(location.hash.startsWith('#project/'))openHash();
 closeBtn.addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeLightbox();}});
