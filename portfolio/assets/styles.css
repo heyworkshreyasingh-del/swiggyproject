@@ -124,3 +124,23 @@
   .modal-body { padding-left:15px; padding-right:15px; }
   .gallery-grid { grid-template-columns:minmax(0,1fr); }
 }
+
+
+
+/* Uber case-deck cards rendered inside the same project modal */
+.modal-deck{margin-top:38px;padding-top:27px;border-top:1px solid var(--line)}
+.deck-heading h3{font:500 clamp(24px,3vw,34px)/1.1 var(--serif);margin:8px 0}
+.deck-heading p{max-width:650px;color:var(--muted);font-size:11px;line-height:1.75;margin:0}
+.deck-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.deck-slide{background:#20231f;color:#fbfaf6;border:1px solid #393d35;padding:19px 20px;min-width:0;overflow-wrap:anywhere}
+.deck-slide[open]{border-color:#c6ad6b;box-shadow:0 10px 28px rgba(24,26,22,.12)}
+.deck-slide summary{display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none;min-width:0}
+.deck-slide summary::-webkit-details-marker{display:none}
+.deck-number{font:9px var(--mono);color:#d3bd72;white-space:nowrap}
+.deck-kicker{margin-left:auto;font:8px var(--mono);letter-spacing:.1em;color:#b8b9af;text-align:right}
+.deck-plus{font:18px var(--sans);color:#d3bd72;transition:transform .2s}
+.deck-slide[open] .deck-plus{transform:rotate(45deg)}
+.deck-slide h4{font:500 21px/1.18 var(--serif);margin:15px 0 10px;color:#fff}
+.deck-slide ul{padding-left:17px;margin:0}
+.deck-slide li{font:11px/1.72 var(--sans);color:#d3d3c9;margin:6px 0}
+.gallery-intro{font-size:10px;color:var(--muted);line-height:1.6;margin:-3px 0 15px}
