@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1050" role="img" aria-labelledby="t d">
+<title id="t">Uber India Mobility Assurance concept</title><desc id="d">An editorial illustration of a ride journey moving through three assurance checkpoints: reliability, price protection and safety.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#171918"/><stop offset="1" stop-color="#33362f"/></linearGradient><pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0V56" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern></defs>
+<rect width="1600" height="1050" fill="url(#bg)"/><rect width="1600" height="1050" fill="url(#grid)"/>
+<circle cx="1285" cy="250" r="230" fill="#d3bd72" opacity=".1"/><circle cx="1285" cy="250" r="150" fill="none" stroke="#d9c16e" stroke-opacity=".5" stroke-width="2"/>
+<text x="100" y="135" fill="#d7c47f" font-family="Arial,sans-serif" font-size="26" letter-spacing="8">PRODUCT STRATEGY / MOBILITY</text>
+<text x="100" y="310" fill="#f4f1e9" font-family="Arial,sans-serif" font-size="91" font-weight="700">MOBILITY</text>
+<text x="100" y="414" fill="#f4f1e9" font-family="Arial,sans-serif" font-size="91" font-weight="700">ASSURANCE</text>
+<text x="100" y="518" fill="#d9c16e" font-family="Arial,sans-serif" font-size="91" font-weight="700">ENGINE</text>
+<text x="105" y="595" fill="#d4d2ca" font-family="Arial,sans-serif" font-size="31">From ride availability to outcome reliability.</text>
+<path d="M160 790 C420 620 650 950 895 760 S1270 650 1430 770" fill="none" stroke="#d9c16e" stroke-width="5" stroke-dasharray="12 16"/>
+<g fill="#171918" stroke="#d9c16e" stroke-width="5"><circle cx="160" cy="790" r="22"/><circle cx="610" cy="842" r="22"/><circle cx="1030" cy="730" r="22"/><circle cx="1430" cy="770" r="22"/></g>
+<g fill="#f4f1e9" font-family="Arial,sans-serif" font-size="23" letter-spacing="3"><text x="115" y="860">BOOKING</text><text x="540" y="910">RELIABILITY</text><text x="960" y="795">PRICE</text><text x="1345" y="835">SAFETY</text></g>
+<rect x="1125" y="90" width="360" height="90" rx="45" fill="#d9c16e"/><text x="1305" y="147" text-anchor="middle" fill="#171918" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="3">UBER INDIA</text>
+<text x="105" y="985" fill="#aaa99f" font-family="Arial,sans-serif" font-size="20" letter-spacing="4">INDEPENDENT CASE COMPETITION CONCEPT</text></svg>
