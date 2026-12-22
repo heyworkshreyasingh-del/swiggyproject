@@ -24,9 +24,14 @@ GitHub Pages is already enabled on the repository. The Pages workflow may take a
 
 - Project cards open detail views using hash routes (for example `#project/messgap`).
 - Project detail views include context, contribution, key decisions, evidence, image galleries and source links.
+- The Uber India Mobility Assurance project opens a dedicated case-study page covering problem framing, user segments, product concept, journey friction, personalisation, monetisation, proposed economics, roadmap and go-to-market.
 - Gallery images open in a lightbox.
 - Work can be filtered by Product, Growth and Strategy/Research.
 - Responsive desktop/mobile navigation and scroll reveals are included.
+
+## Featured case study: Uber India — Mobility Assurance Engine
+
+The Uber case is an independent case-competition proposal. It is not commissioned by, affiliated with, implemented by or endorsed by Uber. The +8–12% booking uplift and +10–15% completion uplift shown in the source deck are directional hypotheses, not measured results. The source deck's qualitative user signals do not include a documented sample size or collection methodology.
 
 ## Evidence and scope
 
