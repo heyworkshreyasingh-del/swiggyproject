@@ -53,15 +53,25 @@ const projects = {
     note:'The ≥10% Reels-over-100K hit rate and 25–40% organic new-user share are assignment targets, not reported performance. Dashboard values in the deck are explicitly labelled illustrative mock data, and all funnel rates / volumes are planning assumptions rather than results or forecasts.'
   },
   uber: {
-    title:'Mobility Assurance Engine', category:'BUSINESS STRATEGY · MOBILITY', subtitle:'Reliability as a product promise for everyday commuting.',
-    summary:'A proposal developed for the Uber India “Next Billion Miles” case competition, focused on improving commute reliability through a combination of driver reliability scoring, surge-band pricing and a subscription-based commute model.',
-    hero:null, tags:['Special Mention','Mobility','Service reliability','Pricing strategy','Subscription model'],
-    stats:[['Special','Mention'],['3','proposed levers'],['Driver','reliability score'],['Commute','subscription']],
-    context:'Everyday commuting is not only about reaching a destination; it is also about confidence in availability, price and service quality. The proposal explores reliability as a more explicit part of the commuter value proposition.',
-    contribution:'Proposed the Mobility Assurance Engine concept for the Uber India Next Billion Miles case competition. The project received Special Mention recognition.',
-    decisions:['Driver reliability scoring to make service quality signals more visible in the experience.','Surge-band pricing to frame price changes in clearer, more predictable bands.','A subscription-based commute model for users with recurring mobility needs.'],
-    evidence:'The resume records the Special Mention and the three components of the proposal. The original competition deck and supporting outcome metrics were not included in the supplied materials, so this case is intentionally presented as a concise project summary.',
-    images:[], actions:[], note:'Concept proposal from a case competition. No production launch, user validation or operating results are claimed.'
+    title:'Uber India: Mobility Assurance Engine', category:'PRODUCT STRATEGY · MOBILITY · BUSINESS MODEL', subtitle:'From ride availability to outcome reliability.',
+    summary:'An independent case-competition proposal exploring how Uber India could reduce trust volatility across the ride journey through a Mobility Assurance Engine: more predictable ETAs and fares, stronger driver matching, safer late-night journeys and new subscription-led economics.',
+    hero:'images/uber-assurance-cover.svg', tags:['Special Mention','Problem framing','Segmentation','Personalisation','Subscription model','Go-to-market'],
+    stats:[['Special','Mention'],['4','urban segments'],['3','commercial levers'],['5-year','roadmap']],
+    context:'The case frames Uber’s constraint as trust volatility rather than a lack of demand. The deck identifies recurring uncertainty before and after booking: driver cancellations, surge-price changes, unclear allocation and late-night safety hesitation. It proposes solving for confidence in the outcome, not simply adding ride availability.',
+    contribution:'Developed a product and business strategy proposal for the Uber India “Next Billion Miles” case competition. The proposal connects target-segment needs, journey friction, a reliability-led value proposition, personalisation signals, monetisation options and a phased rollout. The project received Special Mention.',
+    decisions:[
+      'Reframe the value proposition from “on-demand ride marketplace” to “guaranteed, reliable urban mobility”.',
+      'Define four priority segments: corporate professionals, women travelling after 7 PM, tourists, and college / school students.',
+      'Introduce a Mobility Assurance Engine concept: stable ETA, fare protection, automatic rematch after cancellation, reliable-driver filtering and late-night safety filters.',
+      'Use rider-level, zone-level and driver-level signals to personalise reliability: cancellation exposure, surge sensitivity, abandonment patterns, local cancellation rates, time volatility, driver acceptance, cancellation history and rating consistency.',
+      'Map the end-to-end rider journey and identify conversion leakages at fare view, booking confirmation, driver allocation and late-night booking.',
+      'Connect the customer promise to three commercial routes: Uber Assure+ rider subscription, corporate commute bundles and a driver flat-fee model.',
+      'Sequence the proposal through a five-year roadmap: Tier-1 city pilot, Guaranteed Commute Pass, metro integration, corporate contracts and national scale.'
+    ],
+    evidence:'The 10-page proposal includes an executive summary, target-segment and market-gap analysis, qualitative user-voice signals, an evolved value proposition, journey and stakeholder economics, personalisation variables, guarantee economics, a five-year roadmap and B2C / B2B / driver go-to-market routes.',
+    images:['images/uber-assurance-system.svg','images/uber-assurance-roadmap.svg'],
+    actions:[],
+    note:'Independent case-competition concept; not commissioned by, affiliated with, implemented by or endorsed by Uber. The deck proposes +8–12% booking uplift and +10–15% completion uplift as directional estimates, not measured outcomes. No production launch, user validation, experiment results or operating metrics are claimed. Qualitative user signals are shown in the source deck, but their sample size and sourcing are not specified.'
   },
   monitize: {
     title:'Monitize Website Audit', category:'UX · CONTENT · SEO · CONVERSION', subtitle:'Make the value clear before asking for a click.',
@@ -96,7 +106,7 @@ function renderProject(id){
 }
 function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('no-scroll');if(location.hash.startsWith('#project/')) history.replaceState(null,'',location.pathname+location.search+'#work');}
 function openHash(){if(location.hash.startsWith('#project/')) renderProject(location.hash.split('/')[1]);}
-document.querySelectorAll('[data-project]').forEach(card=>card.addEventListener('click',e=>{e.preventDefault();const id=card.dataset.project;location.hash=`project/${id}`;}));
+document.querySelectorAll('[data-project]').forEach(card=>card.addEventListener('click',e=>{const id=card.dataset.project;if(id==='uber'){return;}e.preventDefault();location.hash=`project/${id}`;}));
 window.addEventListener('hashchange',openHash);if(location.hash.startsWith('#project/'))openHash();
 closeBtn.addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeLightbox();}});
