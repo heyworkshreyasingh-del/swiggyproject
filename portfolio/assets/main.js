@@ -69,8 +69,8 @@ const projects = {
       'Sequence the proposal through a five-year roadmap: Tier-1 city pilot, Guaranteed Commute Pass, metro integration, corporate contracts and national scale.'
     ],
     evidence:'The 10-page proposal includes an executive summary, target-segment and market-gap analysis, qualitative user-voice signals, an evolved value proposition, journey and stakeholder economics, personalisation variables, guarantee economics, a five-year roadmap and B2C / B2B / driver go-to-market routes.',
-    images:['images/uber-assurance-system.svg','images/uber-assurance-roadmap.svg'],
-    actions:[['Open detailed case study','uber-case-study.html','primary']],
+    images:['images/uber-assurance-system-clean.svg','images/uber-assurance-roadmap.svg'],
+    actions:[['Open full 10-page PDF','assets/docs/Uber_India_Mobility_Assurance_Case_Study_Web.pdf','primary'],['Open detailed case study','uber-case-study.html','secondary']],
     note:'Independent case-competition concept; not commissioned by, affiliated with, implemented by or endorsed by Uber. The deck proposes +8–12% booking uplift and +10–15% completion uplift as directional estimates, not measured outcomes. No production launch, user validation, experiment results or operating metrics are claimed. Qualitative user signals are shown in the source deck, but their sample size and sourcing are not specified.'
   },
   monitize: {
